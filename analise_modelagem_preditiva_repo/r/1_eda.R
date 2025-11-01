@@ -1,0 +1,6 @@
+library(ggplot2); library(dplyr); library(readr); library(GGally)
+reg <- read_csv("data/synthetic_regression.csv")
+cls <- read_csv("data/synthetic_classification.csv")
+print(summary(reg)); print(summary(cls))
+ggplot(reg, aes(x = y)) + geom_histogram(bins = 30, color="black")
+ggplot(cls, aes(x = factor(target))) + geom_bar()
